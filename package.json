@@ -1,0 +1,40 @@
+{
+  "name": "web_server_nextcloud",
+  "version": "1.0.0",
+  "description": "Prometheus webhook to Nextcloud bridge",
+  "main": "src/main.mjs",
+  "bin": "src/main.mjs",
+  "type": "module",
+  "scripts": {
+    "start": "unset NODE_OPTIONS && node src/main.mjs",
+    "dev": "unset NODE_OPTIONS && nodemon src/main.mjs",
+    "build": "node build.cjs",
+    "build:quick": "pkg src/main.mjs --target node18-linux-x64 --output dist/prom2nextcloud"
+  },
+  "pkg": {
+    "scripts": [
+      "src/**/*.mjs"
+    ],
+    "assets": [
+      "node_modules/**/*.json"
+    ]
+  },
+  "keywords": [
+    "nextcloud",
+    "webhook",
+    "prometheus",
+    "notifications"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.2.1",
+    "node-fetch": "^3.3.2",
+    "pkg": "^5.8.0",
+    "yaml": "^2.3.4"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0",
+    "nodemon": "^3.0.1"
+  }
+}
